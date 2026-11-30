@@ -49,4 +49,4 @@ To add a car, add an entry to `js/data.js`.
 
 ## License
 
-Unlicense. See `LICENSE`.
+MIT. See `LICENSE`.
