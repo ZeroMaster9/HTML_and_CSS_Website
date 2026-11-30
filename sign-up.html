@@ -1,106 +1,44 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <link rel="icon" href="Images/download.png" type="image/x-icon">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://fonts.googleapis.com/css?family=Montserrat:500" rel="stylesheet">
+    <title>Zero Motors | Sign up</title>
+    <link rel="icon" href="Images/download.png" type="image/png">
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:500,600,700" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
-    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-    <title>Zero | Sign up</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
 </head>
-<body>
-    <header>
-        <title>Sign up</title>
-          </div>
-        <div class="menu-toggle">
-            <i class="zero-bars"></i>
-        </div>
-        <div class="overlay"></div>
-        <nav>
-            <i class="zero-times"></i>
-            <div class="logo">
-                <img src="Images/download.png" alt="Zero">
+<body data-page="account">
+    <div id="site-header"></div>
+    <main>
+        <div class="narrow panel">
+            <div class="tabs" role="tablist">
+                <button role="tab" id="tab-up" aria-selected="true" aria-controls="form-up">Create account</button>
+                <button role="tab" id="tab-in" aria-selected="false" aria-controls="form-in">Sign in</button>
             </div>
-            <div class="nav-middle">
-                <ul>
-                    <li><a href="zero-motors-home-page.html">Home</a></li>
-                    <li><a href="view-our-cars.html">ViewOurCars</a></li>
-                    <li><a href="sign-up.html">SignUp</a></li>
-                    <li><a href="contact-us.html">ContactUs</a></li>
-                    <li><a href="about-us.html">AboutUs</a></li>
-                    <li><a href="locations.html">ViewOurLocations</a></li>
-                </ul></div>
-            <div class="nav-right">
-                <ul>
-                    <li>
-                        <a href="#">
-                            <input type="text" placeholder="Search for a Car">
-                            <i class="zero-search"></i></a></li>
-                    </ul></div></nav>
-    <div id class= form-area>
-    <h1> ZERO-MOTORS </h1>
-    <p>Welcome to our website.In ZERO-MOTORS we provide you with all services.</p>
-    <form action="mailto:ahmed217380@bue.edu.eg" method='POST'>
-    <br>
-        <div>
-        <label>Email</label>
-        <input type='email' required placeholder='Write a valid Email' name="email">
-    <br>
-    <div>
-        <label>Pass</label>
-        <input type='Password' required placeholder='Write complex Password' name="Password">
-    </div>
-    <br>
-    <br>
-    <div>
-        <label>What's your Age?</label>
-        <input type='number' name="age" min="0" max="100" step="1" value="1">
-    </div>
-    <br>
-    <br>
-    <div>
-        <label>Choose your favourite Color as extra data</label>
-        <input type='color' name='color'>
-    </div>
-    <br>
-    <br>
-        <input type='submit' value="save">
-        <br>
-        <input type="hidden" value='hidden'>
-        <br>
-        <input type='reset' value='reset'>
-        <br>
-    </form> 
-    </div>
-</body>
-<footer class="footer">
-    <div class="border">
-        <div class="row">
-            <div class="footer-colum">
-                <h4>ZERO-Motors</h4>
-                <ul>
-                    <li><a href="view-our-cars.html">View our Cars</a></li>
-                    <li><a href="sign-up.html">Sign Up</a></li>
-                    <li><a href="about-us.html">About us</a></li>
-                </ul>
-            </div>
-            <div class="footer-colum">
-                <h4>Contact us</h4>
-                <ul>
-                    <li><a href="mailto:ahmed217380@bue.edu.eg">Email</a></li>
-                    <li><a href="tel:16424">Call us  <i class="fab fa-whatsapp"></i></a>
-                </ul>
-            </div>
-            <div class="footer-colum">
-                <h4>Follow us</h4>
-                <div class="social-links">
-                    <a href="https://www.youtube.com/channel/UCecsgHvtM78ZVf-9azMP2HQ"><i class="fab fa-youtube"></i></a>
-                    <a href="https://www.facebook.com/MGMotorEgypt/"><i class="fab fa-facebook-f"></i></a>
-                    <a href="https://www.instagram.com/mgmotoregypt/?hl=en"><i class="fab fa-instagram"></i></a>
+            <form id="form-up" novalidate>
+                <div class="field"><label for="su-name">Your name</label><input id="su-name" autocomplete="name" required><div class="err"></div></div>
+                <div class="field"><label for="su-email">Email</label><input id="su-email" type="email" autocomplete="email" required placeholder="you@example.com"><div class="err"></div></div>
+                <div class="field"><label for="su-pass">Password</label><input id="su-pass" type="password" autocomplete="new-password" required placeholder="At least 8 characters"><div class="meter"><i id="meter"></i></div><div class="hint" id="meter-text">Use letters, numbers and a symbol.</div><div class="err"></div></div>
+                <div class="row2">
+                    <div class="field"><label for="su-age">Age</label><input id="su-age" type="number" min="18" max="100" value="18"><div class="hint">You must be 18 or older.</div><div class="err"></div></div>
+                    <div class="field"><label for="su-color">Favourite colour</label><input id="su-color" type="color" value="#e5333d"></div>
                 </div>
-            </div>
+                <button class="btn" type="submit" style="width:100%">Create account</button>
+            </form>
+            <form id="form-in" novalidate hidden>
+                <div class="field"><label for="si-email">Email</label><input id="si-email" type="email" autocomplete="email" required><div class="err"></div></div>
+                <div class="field"><label for="si-pass">Password</label><input id="si-pass" type="password" autocomplete="current-password" required><div class="err"></div></div>
+                <button class="btn" type="submit" style="width:100%">Sign in</button>
+            </form>
+            <p class="hint" style="margin-top:16px">Accounts are saved in this browser only. Passwords are hashed with SHA-256 and a random salt before they are stored.</p>
         </div>
-    </div>
-</footer>
+    </main>
+    <div id="site-footer"></div>
+    <noscript><p style="text-align:center;padding:16px">This site needs JavaScript for the menu, car list and accounts.</p></noscript>
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+</body>
 </html>
