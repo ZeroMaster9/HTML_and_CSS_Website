@@ -2,121 +2,46 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <link rel="icon" href="Images/download.png" type="image/x-icon">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://fonts.googleapis.com/css?family=Montserrat:500" rel="stylesheet">
+    <title>Zero Motors | Home</title>
+    <link rel="icon" href="Images/download.png" type="image/png">
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:500,600,700" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
-    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-    <title>Zero | Home Page</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
 </head>
-<body>
-    <header>
-        <title>Zero Motors</title>
-          </div>
-        <div class="menu-toggle">
-            <i class="zero-bars"></i>
-        </div>
-        <div class="overlay"></div>
-        <nav>
-            <i class="zero-times"></i>
-            <div class="logo">
-                <img src="Images/download.png" alt="Zero">
-            </div>
-            <div class="nav-middle">
-                <ul>
-                    <li><a href="zero-motors-home-page.html">Home</a></li>
-                    <li><a href="view-our-cars.html">ViewOurCars</a></li>
-                    <li><a href="sign-up.html">SignUp</a></li>
-                    <li><a href="contact-us.html">ContactUs</a></li>
-                    <li><a href="about-us.html">AboutUs</a></li>
-                    <li><a href="locations.html">ViewOurLocations</a></li>
-                </ul></div>
-            <div class="nav-right">
-                <ul>
-                    <li>
-                        <a href="#">
-                            <input type="text" placeholder="Search for a Car">
-                            <i class="zero-search"></i></a></li>
-                    </ul></div></nav>
-        <div class="main">
-            <div class="ID-1">
-                <div class="product-info">
-                    <h3>We are comitted to offer you the best of the best</h3>
-                    <p>MG Motors</p>
-                    <h2> Starting from 223.900 EPG</h2>
-                    <div class="info-buttons">
-                        <a href="" class="button discover-button">Have a Look</a>
-                        <a href="" class="button cart-button">Buy</a>
-                    </div>
+<body data-page="home">
+    <div id="site-header"></div>
+    <main>
+        <section class="hero">
+            <div>
+                <span class="eyebrow">MG Motors in Egypt</span>
+                <h1>We are committed to offer you the best of the best</h1>
+                <p class="price">Starting from <b>EGP 223,900</b></p>
+                <div class="actions">
+                    <a class="btn" href="view-our-cars.html">Have a look</a>
+                    <a class="btn btn-ghost" href="view-our-cars.html?reserve=1">Reserve a car</a>
                 </div>
             </div>
-            <div class="ID-2">
-                <div class="MG">
-                    <div class="MG-inner">
-                        <input class="MG-open" type="radio" id="MG-1" name="MG" aria-hidden="true"
-                            hidden="" checked="checked">
-                        <div class="MG-item">
-                            <img src="Images/MG5-caracteristicas.png"
-                            width="450" 
-                            height="250">
-                        </div>
-                        <input class="MG-open" type="radio" id="MG-2" name="MG" aria-hidden="true"
-                            hidden="" checked="checked">
-                        <div class="MG-item">
-                            <img src="Images/big-up_c1754b450dda6f24f4facd73cf1489b2.png"
-                            width="450" 
-                            height="250">
-                        </div>
-                        <input class="MG-open" type="radio" id="MG-3" name="MG" aria-hidden="true"
-                            hidden="" checked="checked">
-                        <div class="MG-item">
-                            <img src="Images/mg-rx5-front-angle-low-view-805910.png"
-                            width="450" 
-                            height="250">
-                        </div>
-                        <label for="MG-3" class="MG-control prev control-1">‹</label>
-                        <label for="MG-2" class="MG-control next control-1">›</label>
-                        <label for="MG-1" class="MG-control prev control-2">‹</label>
-                        <label for="MG-3" class="MG-control next control-2">›</label>
-                        <label for="MG-2" class="MG-control prev control-3">‹</label>
-                        <label for="MG-1" class="MG-control next control-3">›</label>
-                        <ol class="MG-indicators">
-                            <li><label for="MG-1" class="MG-bullet">•</label></li>
-                            <li><label for="MG-2" class="MG-bullet">•</label></li>
-                            <li><label for="MG-3" class="MG-bullet">•</label></li>
-                        </ol>
-                </div>
+            <div class="carousel" id="carousel" aria-roledescription="carousel" aria-label="Featured cars">
+                <div class="slides" id="slides"></div>
+                <button class="car-btn prev" aria-label="Previous car">&#8249;</button>
+                <button class="car-btn next" aria-label="Next car">&#8250;</button>
+                <div class="dots" id="dots"></div>
             </div>
-        </div>
-    </header>
+        </section>
+        <section class="stats">
+            <div class="stat"><b>4</b><span>models in the line-up</span></div>
+            <div class="stat"><b>50</b><span>branches across Egypt</span></div>
+            <div class="stat"><b>20</b><span>years of experience</span></div>
+            <div class="stat"><b>0 g/km</b><span>CO<sub>2</sub> on every listed model</span></div>
+        </section>
+        <h2>Our cars</h2>
+        <div class="grid" id="featured"></div>
+    </main>
+    <div id="site-footer"></div>
+    <noscript><p style="text-align:center;padding:16px">This site needs JavaScript for the menu, car list and accounts.</p></noscript>
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/home.js"></script>
 </body>
-<footer class="footer">
-    <div class="border">
-        <div class="row">
-            <div class="footer-colum">
-                <h4>ZERO-Motors</h4>
-                <ul>
-                    <li><a href="view-our-cars.html">View our Cars</a></li>
-                    <li><a href="sign-up.html">Sign Up</a></li>
-                    <li><a href="about-us.html">About us</a></li>
-                </ul>
-            </div>
-            <div class="footer-colum">
-                <h4>Contact us</h4>
-                <ul>
-                    <li><a href="mailto:ahmed217380@bue.edu.eg">Email</a></li>
-                    <li><a href="tel:16424">Call us  <i class="fab fa-whatsapp"></i></a>
-                </ul>
-            </div>
-            <div class="footer-colum">
-                <h4>Follow us</h4>
-                <div class="social-links">
-                    <a href="https://www.youtube.com/channel/UCecsgHvtM78ZVf-9azMP2HQ"><i class="fab fa-youtube"></i></a>
-                    <a href="https://www.facebook.com/MGMotorEgypt/"><i class="fab fa-facebook-f"></i></a>
-                    <a href="https://www.instagram.com/mgmotoregypt/?hl=en"><i class="fab fa-instagram"></i></a>
-                </div>
-            </div>
-        </div>
-    </div>
-</footer>
 </html>
