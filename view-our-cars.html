@@ -2,121 +2,34 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <link rel="icon" href="Images/download.png" type="image/x-icon">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://fonts.googleapis.com/css?family=Montserrat:500" rel="stylesheet">
+    <title>Zero Motors | Our cars</title>
+    <link rel="icon" href="Images/download.png" type="image/png">
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:500,600,700" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
-    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-    <title>View our Cars</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
 </head>
-<body>
-<nav>
-    <i class="zero-times"></i>
-    <div class="logo">
-        <img src="Images/download.png" alt="Zero">
-    </div>
-    <div class="nav-middle">
-        <ul>
-            <li><a href="zero-motors-home-page.html">Home</a></li>
-            <li><a href="view-our-cars.html">ViewOurCars</a></li>
-            <li><a href="sign-up.html">SignUp</a></li>
-            <li><a href="contact-us.html">ContactUs</a></li>
-            <li><a href="about-us.html">AboutUs</a></li>
-            <li><a href="locations.html">ViewOurLocations</a></li>
-        </ul></div>
-    <div class="nav-right">
-        <ul>
-            <li>
-                <a href="#">
-                    <input type="text" placeholder="Search for a Car">
-                    <i class="zero-search"></i></a></li>
-                </ul></div></nav>
-<div class="table-wrapper">
-<table style="overflow-x:auto;">
-<thead>
-<tr>
-<td width="10%">Our Cars</td>
-<th width="10%">Transmission</th><th width="7.5%">Power (PS)</th><th width="7.5%">Battery Capacity (kWh)</th><th width="7.5%">CO<sub>2</sub> (g/km)</th><th width="7.5%">Maximum speed (KM/H)</th><th width="7.5%">Retail Price</th><th width="7.5%">VAT</th><th width="7.5%">Registration Fee</th><th width="7.5%">First Year Vehicle Excise Duty</th></tr>
-</thead>
-<tbody>
-<tr><th>MG5 </th>
-<td>Automatic 6 Speed</td>
-<td>112</td>
-<td>52.5</td>
-<td>0</td>
-<td>189</td>
-<td>EPG 223,900</td>
-<td>EPG 76.000</td>
-<td>EPG 825</td>
-<td>EPG 1000</td>
-</tr>
-<tr><th>MG 6</th>
-<td>Automatic 7 Speed</td>
-<td>156</td>
-<td>60</td>
-<td>0</td>
-<td>200</td>
-<td>EPG 312,000</td>
-<td>EPG 76.000</td>
-<td>EPG 325</td>
-<td><span>EPG 1500</span></td>
-</tr>
-<tr><th>MG5 ZS</th>
-<td>Automatic 6 Speed</td>
-<td>119</td>
-<td>44.5</td>
-<td>0</td>
-<td>180</td>
-<td>EPG 275,900</td>
-<td>EPG 51,000</td>
-<td>EPG 500</td>
-<td>EPG 1200</td>
-</tr>
-<tr><th>MG5 RX5</th>
-<td>Automatic 7 Speed</td>
-<td>169</td>
-<td>55.6</td>
-<td>0</td>
-<td>190</td>
-<td>EPG 324,900</td>
-<td>EPG 24,000</td>
-<td>EPG 2000</td>
-<td><span>EPG 1750</span></td>
-</tr>
-</tbody>
-</table>
-<br>
-<p><small>MG motors are truely are one of a kind. All mentioned cars are the basic-line of 2021 models.</small></p>
-<p><small>Metallic paint costs an additional EPG 545 and EPG 695 for Tri-Coat paint including VAT for all cars</small></p>
-<p><small>Prices correct at time of publishing August 2021</small></p>
+<body data-page="cars">
+    <div id="site-header"></div>
+    <main>
+        <h1>Our cars</h1>
+        <p class="lead">Compare the line-up, price your options and reserve a car. Prices are the 2021 base-model prices.</p>
+        <form class="toolbar" id="filters" onsubmit="return false">
+            <div><label for="q">Search</label><input id="q" type="search" placeholder="Name or type, for example SUV"></div>
+            <div><label for="type">Type</label><select id="type"><option value="">All</option><option>Sedan</option><option>SUV</option></select></div>
+            <div><label for="max">Max price</label><select id="max"><option value="">Any</option><option value="250000">Up to EGP 250,000</option><option value="300000">Up to EGP 300,000</option><option value="350000">Up to EGP 350,000</option></select></div>
+            <div><label for="sort">Sort by</label><select id="sort"><option value="price-asc">Price, low to high</option><option value="price-desc">Price, high to low</option><option value="power">Power</option><option value="speed">Top speed</option><option value="battery">Battery capacity</option></select></div>
+        </form>
+        <div class="grid" id="cars"></div>
+        <p class="hint" style="margin-top:24px">Metallic paint costs an additional EGP 545 and Tri-Coat paint EGP 695, including VAT, for all cars. Prices correct at time of publishing, August 2021.</p>
+        <div class="compare-bar" id="cmpbar"><span id="cmptext"></span><button class="btn btn-small" id="cmpgo">Compare</button><button class="btn btn-small btn-ghost" id="cmpclear">Clear</button></div>
+
+        <dialog id="dlg"></dialog>
+    </main>
+    <div id="site-footer"></div>
+    <noscript><p style="text-align:center;padding:16px">This site needs JavaScript for the menu, car list and accounts.</p></noscript>
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/cars.js"></script>
 </body>
-<footer class="footer">
-    <div class="border">
-        <div class="row">
-            <div class="footer-colum">
-                <h4>ZERO-Motors</h4>
-                <ul>
-                    <li><a href="view-our-cars.html">View our Cars</a></li>
-                    <li><a href="sign-up.html">Sign Up</a></li>
-                    <li><a href="about-us.html">About us</a></li>
-                </ul>
-            </div>
-            <div class="footer-colum">
-                <h4>Contact us</h4>
-                <ul>
-                    <li><a href="mailto:ahmed217380@bue.edu.eg">Email</a></li>
-                    <li><a href="tel:16424">Call us  <i class="fab fa-whatsapp"></i></a>
-                </ul>
-            </div>
-            <div class="footer-colum">
-                <h4>Follow us</h4>
-                <div class="social-links">
-                    <a href="https://www.youtube.com/channel/UCecsgHvtM78ZVf-9azMP2HQ"><i class="fab fa-youtube"></i></a>
-                    <a href="https://www.facebook.com/MGMotorEgypt/"><i class="fab fa-facebook-f"></i></a>
-                    <a href="https://www.instagram.com/mgmotoregypt/?hl=en"><i class="fab fa-instagram"></i></a>
-                </div>
-            </div>
-        </div>
-    </div>
-</footer>
 </html>
